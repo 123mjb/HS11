@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -246,4 +245,38 @@ td:first-child {
     .gallery {
         grid-template-columns: 1fr;
     }
+}
+
+/* Spacing between history and example images */
+
+#galleryContainer {
+    margin-bottom: 40px;
+}
+
+/* Empty gallery message */
+
+#emptyGallery {
+    background: var(--light-green);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+}
+
+/* Hide message when processed images are available */
+
+body:has(#galleryContainer > .gallery-item) #emptyGallery {
+    display: none;
+}
+
+/* Prevent filenames from overflowing */
+
+.gallery-filename {
+    overflow-wrap: anywhere;
+}
+
+/* Prevent large metadata values from stretching tables */
+
+.gallery-item table {
+    table-layout: fixed;
 }
