@@ -1,4 +1,3 @@
-import exifr from 'exifr';
 import {getData} from './metadata.js'
 
 document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
