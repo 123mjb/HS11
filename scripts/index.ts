@@ -1,4 +1,5 @@
 import exifr from 'exifr';
+import {getData} from './metadata.js'
 
 document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
 
@@ -13,12 +14,16 @@ export async function fileUploaded(event: Event) {
     if (!tableBody) return;
     if (!file) return;
 
-    const metadata = await exifr.parse(file);
+    const fileMetadata = await exifr.parse(file);
+
+    console.log(fileMetadata)
+
+    console.log(await getData(file))
 
     var info = ``
 
-    for (const [key, value] of Object.entries(metadata)) {
-        console.log(key, value);
+    for (const [key, value] of Object.entries(fileMetadata)) {
+        // console.log(key, value);
         info += 
         `<tr>
         <td>${key}</td>
