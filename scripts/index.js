@@ -1,5 +1,6 @@
 import exifr from 'exifr';
-async function fileUploaded(event) {
+document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
+export async function fileUploaded(event) {
     alert(":0");
     let file;
     const input = event.target;
