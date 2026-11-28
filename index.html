@@ -4,12 +4,13 @@
 
 
 <head>
-    <title>Metadata Processor</title>
+    <h1>Metadata Processor</h1>
+    <script src="./scripts/index.js"></script>
 </head>
 
 <body>
-     <h1>Metadata Processor</h1>
-     
+    <input type="file" id="fileSRC" onchange="fileUploaded(event)">
+    <div id="fileInfo"></div>
     <div>
         <button id = "upload">Upload</button>
         <button id = "search">Search</button>
