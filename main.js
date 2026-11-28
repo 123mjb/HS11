@@ -23,6 +23,10 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 app.whenReady().then(() => {
+  //Handles when you open a file with this program
+  const args = app.isPackaged ? process.argv.slice(1) : process.argv.slice(2);
+  const filePath = args.find(arg => !arg.startsWith('--'));
+
   createWindow()
 })
 
