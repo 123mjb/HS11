@@ -1,7 +1,13 @@
+"use strict";
 async function fileUploaded(event) {
-    const file = event.target.files[0];
+    let file;
+    const input = event.target;
+    if (input?.files?.length) {
+        file = input.files[0];
+    }
     const fileInfo = document.getElementById('fileInfo');
-
+    if (!fileInfo)
+        return;
     if (file) {
         fileInfo.innerHTML = `
             <h4>File Details</h4>
@@ -10,7 +16,9 @@ async function fileUploaded(event) {
             <p>Type: ${file.type}</p>
             <p>Last Modified: ${new Date(file.lastModified).toDateString()}</p>
         `;
-    } else {
-    fileInfo.innerHTML = '<p>No file selected</p>';
     }
-};
+    else {
+        fileInfo.innerHTML = '<p>No file selected</p>';
+    }
+}
+;
