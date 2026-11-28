@@ -14,11 +14,8 @@ export async function fileUploaded(event: Event) {
     if (!tableBody) return;
     if (!file) return;
 
-    const fileMetadata = await exifr.parse(file);
-
+    const fileMetadata = await getData(file)
     console.log(fileMetadata)
-
-    console.log(await getData(file))
 
     var info = ``
 
