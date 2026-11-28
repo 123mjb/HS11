@@ -3,7 +3,6 @@ async function fileUploaded(event) {
     const fileInfo = document.getElementById('fileInfo');
 
     if (file) {
-        alert("file")
         fileInfo.innerHTML = `
             <h4>File Details</h4>
             <p>Name: ${file.name}</p>
@@ -12,7 +11,6 @@ async function fileUploaded(event) {
             <p>Last Modified: ${new Date(file.lastModified).toDateString()}</p>
         `;
     } else {
-        alert("No file")
     fileInfo.innerHTML = '<p>No file selected</p>';
     }
 };
