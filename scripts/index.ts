@@ -61,31 +61,29 @@ export async function fileUploaded(event: Event) {
     // }
 };
 
-function saveFile(event: MouseEvent) {  
-    let file: File | undefined; 
-    event.preventDefault();
-    if (!file){
-        return;
-    }
-    const input = event.target as HTMLInputElement | null;
-    if (input?.files?.length) {
-        file = input.files[0];
+function saveFile(event: MouseEvent) {
+  const input = document.getElementById("fileSRC") as HTMLInputElement | null;
+  const file = input?.files?.[0];
 
-        const fr = new FileReader();
-
-        fr.readAsDataURL(file);
-        
-        fr.addEventListener("load", () => {
-            const url = fr.result; 
-            console.log(typeof url);
-            if (typeof url === "string") {
-            localStorage.setItem("my-file", url);  
-            console.log(localStorage.getItem("my-file")); 
+  if (!file) {
+    console.log("No file selected");
+    return;
   }
 
-     });
-        
+  const fr = new FileReader();
 
+  fr.addEventListener("load", () => {
+    const url = fr.result;
+    if (typeof url !== "string") return;
+
+    try {
+      localStorage.setItem("my-file", url);
+      console.log(localStorage.getItem("my-file"));
+    } catch {
+      console.error("File too large for localStorage (~5 MB limit)");
     }
+  });
+
+  fr.readAsDataURL(file);
 }
 

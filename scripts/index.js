@@ -48,23 +48,24 @@ export async function fileUploaded(event) {
 }
 ;
 function saveFile(event) {
-    let file;
-    event.preventDefault();
+    const input = document.getElementById("fileSRC");
+    const file = input?.files?.[0];
     if (!file) {
+        console.log("No file selected");
         return;
     }
-    const input = event.target;
-    if (input?.files?.length) {
-        file = input.files[0];
-        const fr = new FileReader();
-        console.log(fr.readAsDataURL(file));
-        fr.addEventListener("load", () => {
-            const url = fr.result;
-            console.log(typeof url);
-            if (typeof url === "string") {
-                localStorage.setItem("my-file", url);
-                console.log(localStorage.getItem("my-file"));
-            }
-        });
-    }
+    const fr = new FileReader();
+    fr.addEventListener("load", () => {
+        const url = fr.result;
+        if (typeof url !== "string")
+            return;
+        try {
+            localStorage.setItem("my-file", url);
+            console.log(localStorage.getItem("my-file"));
+        }
+        catch {
+            console.error("File too large for localStorage (~5 MB limit)");
+        }
+    });
+    fr.readAsDataURL(file);
 }
