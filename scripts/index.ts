@@ -16,10 +16,10 @@ export async function fileUploaded(event: Event) {
         return;
     };
 
-    const metadata = await exifr.parse(file);
+    // const metadata = await exifr.parse(file);
 
-    const gps = await exifr.gps(file);
-    const camera = await exifr.parse(file, ['Make', 'Model', 'ISO', 'FNumber']);
+    // const gps = await exifr.gps(file);
+    // const camera = await exifr.parse(file, ['Make', 'Model', 'ISO', 'FNumber']);
 
     exifr.parse(file).then(meta =>{
         fileInfo.innerHTML = `
@@ -28,7 +28,6 @@ export async function fileUploaded(event: Event) {
             <p></p>
         `;
     });
-    fileInfo.innerHTML = '<p>:3</p>';
 
     // if (file) {
     //     fileInfo.innerHTML = `
