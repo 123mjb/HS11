@@ -161,14 +161,20 @@ td:first-child {
     font-weight: bold;
 }
 
+/* hides metadata table until metadata is available */
+
+#metadataContainer:not(:has(#metadataTableBody > tr)) {
+    display: none;
+}
+
 /* metadata list, alternative to table */
 
-ul {
+#metadataContainer ul {
     text-align: left;
     line-height: 1.8;
 }
 
-li {
+#metadataContainer li {
     padding: 8px;
 }
 
