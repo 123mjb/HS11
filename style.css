@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -191,4 +190,93 @@ td:first-child {
 .error {
     color: #dc2626;
     margin-top: 20px;
+}
+
+/* Gallery layout */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+/* Individual gallery items */
+
+.gallery-item {
+    background: var(--light-green);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    min-width: 0;
+}
+
+/* Gallery images */
+
+.gallery-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin: 0 0 16px;
+}
+
+/* Gallery metadata tables */
+
+.gallery-item table {
+    font-size: 14px;
+}
+
+.gallery-item th,
+.gallery-item td {
+    padding: 8px;
+}
+
+/* Responsive gallery layout */
+
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Spacing between history and example images */
+
+#galleryContainer {
+    margin-bottom: 40px;
+}
+
+/* Empty gallery message */
+
+#emptyGallery {
+    background: var(--light-green);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+}
+
+/* Hide message when processed images are available */
+
+body:has(#galleryContainer > .gallery-item) #emptyGallery {
+    display: none;
+}
+
+/* Prevent filenames from overflowing */
+
+.gallery-filename {
+    overflow-wrap: anywhere;
+}
+
+/* Prevent large metadata values from stretching tables */
+
+.gallery-item table {
+    table-layout: fixed;
 }
