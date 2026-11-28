@@ -8,7 +8,7 @@ const createWindow = () => {
   })
 
   win.removeMenu()
-  win.loadFile(path.join(__dirname, '..', 'index.html'))
+  win.loadFile(path.join(__dirname, 'index.html'))
 }
 
 
