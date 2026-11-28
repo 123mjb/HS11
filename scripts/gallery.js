@@ -1,3 +1,7 @@
-function save(){
+function showFile(){
 
+}
+
+function showProperty(){
+    
 }

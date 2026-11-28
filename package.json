@@ -1,11 +1,12 @@
 {
   "dependencies": {
-    "exifr": "7.1.3"
+    "exifr": "7.1.3",
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.11"
   },
   "scripts": {
     "build": "tsc ./scripts/index.ts && tsc ./node_modules/exifr/index.d.ts"
-}
+  }
 }

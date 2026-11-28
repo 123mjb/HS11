@@ -1,9 +1,11 @@
 import exifr from 'exifr';
 
 document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
+document.getElementById("save")?.addEventListener("click", saveFile);
+
 
 export async function fileUploaded(event: Event) {
-    let file: File | undefined;
+    let file: File | undefined; 
     const input = event.target as HTMLInputElement | null;
     if (input?.files?.length) {
         file = input.files[0];
@@ -56,3 +58,32 @@ export async function fileUploaded(event: Event) {
     // fileInfo.innerHTML = '<p>No file selected</p>';
     // }
 };
+
+function saveFile(event: MouseEvent) {  
+    let file: File | undefined; 
+    event.preventDefault();
+    if (!file){
+        return;
+    }
+    const input = event.target as HTMLInputElement | null;
+    if (input?.files?.length) {
+        file = input.files[0];
+
+        const fr = new FileReader();
+
+        fr.readAsDataURL(file);
+        
+        fr.addEventListener("load", () => {
+            const url = fr.result; 
+            console.log(typeof url);
+            if (typeof url === "string") {
+            localStorage.setItem("my-file", url);  
+            console.log(localStorage.getItem("my-file")); 
+  }
+
+     });
+        
+
+    }
+}
+
