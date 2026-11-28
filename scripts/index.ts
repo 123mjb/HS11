@@ -1,9 +1,11 @@
 import {getData} from './metadata.js'
 
 document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
+document.getElementById("save")?.addEventListener("click", saveFile);
+
 
 export async function fileUploaded(event: Event) {
-    let file: File | undefined;
+    let file: File | undefined; 
     const input = event.target as HTMLInputElement | null;
     if (input?.files?.length) {
         file = input.files[0];
@@ -57,3 +59,30 @@ export async function fileUploaded(event: Event) {
     // fileInfo.innerHTML = '<p>No file selected</p>';
     // }
 };
+
+function saveFile(event: MouseEvent) {
+  const input = document.getElementById("fileSRC") as HTMLInputElement | null;
+  const file = input?.files?.[0];
+
+  if (!file) {
+    console.log("No file selected");
+    return;
+  }
+
+  const fr = new FileReader();
+
+  fr.addEventListener("load", () => {
+    const url = fr.result;
+    if (typeof url !== "string") return;
+
+    try {
+      localStorage.setItem("my-file", url);
+      console.log(localStorage.getItem("my-file"));
+    } catch {
+      console.error("File too large for localStorage (~5 MB limit)");
+    }
+  });
+
+  fr.readAsDataURL(file);
+}
+
