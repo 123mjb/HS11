@@ -134,6 +134,14 @@ img {
     margin: 20px auto;
 }
 
+/* Navigation bar logo */
+
+.navbar-brand img {
+    margin: 0;
+    border-radius: 0;
+    object-fit: contain;
+}
+
 /* metadata table */
 
 table {
@@ -179,7 +187,7 @@ td:first-child {
 }
 
 /* error messages */
-
+ 
 .error {
     color: #dc2626;
     margin-top: 20px;
