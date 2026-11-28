@@ -8,26 +8,41 @@ export async function fileUploaded(event: Event) {
     if (input?.files?.length) {
         file = input.files[0];
     }
-    const fileInfo = document.getElementById('fileInfo');
-    if (!fileInfo) return;
-    fileInfo.innerHTML = '<p>:3</p>';
-    if (!file) {
-        fileInfo.innerHTML = '<p>No file selected</p>';
-        return;
-    };
+    
+    const tableBody = document.getElementById("metadataTableBody")
+    if (!tableBody) return;
+    if (!file) return;
 
-    // const metadata = await exifr.parse(file);
+    const metadata = await exifr.parse(file);
+
+    var info = ``
+
+    for (const [key, value] of Object.entries(metadata)) {
+        console.log(key, value);
+        info += 
+        `<tr>
+        <td>${key}</td>
+        <td>${value}</td>
+        </tr>`
+    }
+    tableBody.innerHTML = info
+
+
+    
+
+
+    // console.log(metadata)
 
     // const gps = await exifr.gps(file);
     // const camera = await exifr.parse(file, ['Make', 'Model', 'ISO', 'FNumber']);
 
-    exifr.parse(file).then(meta =>{
-        fileInfo.innerHTML = `
-            <h4>File Details</h4>
-            <p>Make: ${meta.Make}</p>
-            <p></p>
-        `;
-    });
+    // exifr.parse(file).then(meta =>{
+    //     fileInfo.innerHTML = `
+    //         <h4>File Details</h4>
+    //         <p>Make: ${meta.Make}</p>
+    //         <p></p>
+    //     `;
+    // });
 
     // if (file) {
     //     fileInfo.innerHTML = `
