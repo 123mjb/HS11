@@ -7,10 +7,10 @@
   "type": "commonjs",
   "main": "main.js",
   "scripts": {
+    "deploy": "gh-pages -d ./",
     "build": "tsc ./scripts/index.ts && tsc ./scripts/metadata.ts",
     "start": "electron .",
     "test": "echo \"Error: no test specified\" && exit 1",
-
     "preapp:dir": "taskkill /F /IM Metadata-Remover.exe /T 2>nul || exit 0",
     "app:dir": "electron-builder --dir",
     "preapp:dist": "taskkill /F /IM Metadata-Remover.exe /T 2>nul || exit 0",
@@ -32,7 +32,6 @@
     "files": [
       "scripts/**/*",
       "node_modules/exifr/**/*",
-
       "fileicon.jpg",
       "gallery.html",
       "index.html",
@@ -42,14 +41,19 @@
       "package.json",
       "panda.jpg",
       "peacock.jpeg",
-      "style.css"      
+      "style.css"
     ],
     "fileAssociations": [
-    {
-      "ext": ["jpg", "jpeg", "png"],
-      "name": "Image",
-      "role": "Editor"
-    }],
+      {
+        "ext": [
+          "jpg",
+          "jpeg",
+          "png"
+        ],
+        "name": "Image",
+        "role": "Editor"
+      }
+    ],
     "appId": "com.metadataremover.app",
     "mac": {
       "category": "public.app-category.utilities"
