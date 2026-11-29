@@ -23,6 +23,9 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/fs": "^0.0.29",
+    "@types/electron": "^1.4.0",
+    "@types/path": "^0.0.2",
     "electron": "45.5.0",
     "electron-builder": "^26.18.0"
   },
@@ -33,6 +36,7 @@
     "files": [
       "scripts/**/*",
       "node_modules/exifr/**/*",
+      "node_modules/@types/**/*",
       "fileicon.jpg",
       "gallery.html",
       "index.html",
