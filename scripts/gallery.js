@@ -18,10 +18,11 @@ export async function addImage() {
     }
 }
 async function fromFilesystem() {
-    if (!gallery || !window.electronAPI) {
+    if (!gallery) {
         throw new Error("Gallery storage is unavailable");
     }
-    const images = await window.electronAPI.getGalleryImages();
+    const galleryAPI = window.electronAPI;
+    const images = await galleryAPI.getGalleryImages();
     for (const image of images) {
         const type = image.fileName.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg";
         const blob = new Blob([Uint8Array.from(image.fileContents)], { type });

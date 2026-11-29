@@ -1,5 +1,11 @@
 declare global {
     var IN_DESKTOP_ENV: boolean;
+    interface Window {
+        electronAPI: {
+            openFile: (callback: (file: { filePath: string; fileContents: Uint8Array }) => void) => void;
+            saveGalleryImage: (fileName: string, fileContents: Uint8Array) => Promise<string>;
+        };
+    }
 }
 
 type GalleryElectronAPI = {
@@ -29,7 +35,7 @@ export async function addImage() {
 }
 
 async function fromFilesystem() {
-    if (!gallery || !window.electronAPI) {
+    if (!gallery) {
         throw new Error("Gallery storage is unavailable");
     }
 
