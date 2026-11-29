@@ -3,6 +3,23 @@ export const imageData = [];
 document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
 document.getElementById("save")?.addEventListener("click", saveFile);
 document.getElementById("download")?.addEventListener("click", downloadFile);
+window.addEventListener('DOMContentLoaded', () => {
+    const fileInput = document.getElementById('fileSRC');
+    if (!fileInput)
+        return;
+    if (!window.electronAPI || !window.electronAPI.openFile)
+        return;
+    window.electronAPI.openFile(({ filePath, fileContents }) => {
+        const blob = new Blob([Uint8Array.from(fileContents)]);
+        const fileName = filePath.split(/[\\/]/).pop() || 'file';
+        const type = fileName.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+        const file = new File([blob], fileName, { type });
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        fileInput.files = dataTransfer.files;
+        fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+});
 export async function fileUploaded(event) {
     let file;
     const input = event.target;

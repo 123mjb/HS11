@@ -1,6 +1,6 @@
 {
   "name": "Metadata-Remover",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "",
   "license": "GNU",
   "author": "",
@@ -10,6 +10,7 @@
     "deploy": "gh-pages -d ./",
     "build": "tsc ./scripts/index.ts && tsc ./scripts/metadata.ts && tsc ./scripts/gallery.ts",
     "start": "electron .",
+    "start-trace": "electron --trace-warnings .",
     "test": "echo \"Error: no test specified\" && exit 1",
     "preapp:dir": "taskkill /F /IM Metadata-Remover.exe /T 2>nul || exit 0",
     "app:dir": "electron-builder --dir",
@@ -37,6 +38,7 @@
       "index.html",
       "lion.jpg",
       "main.js",
+      "preload.js",
       "package-lock.json",
       "package.json",
       "panda.jpg",
@@ -58,6 +60,9 @@
     "appId": "com.metadataremover.app",
     "mac": {
       "category": "public.app-category.utilities"
+    },
+    "win": {
+      "icon": "./favicon.ico"
     }
   }
 }
