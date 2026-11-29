@@ -2,9 +2,11 @@ import {getData} from './metadata.js'
 export const imageData: string[] = []
 
 declare global {
+    var IN_DESKTOP_ENV: boolean;
     interface Window {
         electronAPI: {
             openFile: (callback: (file: { filePath: string; fileContents: Uint8Array }) => void) => void;
+            saveGalleryImage: (fileName: string, fileContents: Uint8Array) => Promise<string>;
         };
     }
 }
@@ -13,7 +15,9 @@ document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
 document.getElementById("save")?.addEventListener("click", saveFile);
 document.getElementById("download")?.addEventListener("click", downloadFile);
 
-window.localStorage.setItem("index", "0");
+if (window.localStorage.getItem("index") === null) {
+    window.localStorage.setItem("index", "0");
+}
 
 window.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('fileSRC') as HTMLInputElement | null;
@@ -188,28 +192,45 @@ function saveFile(event: MouseEvent) {
     console.log("No file selected");
     return;
   }
-  var indexs = window.localStorage.getItem("index");
-  if (!indexs) {return;}
-  var index = parseInt(indexs);
 
-  const fr = new FileReader();
+  if (globalThis.IN_DESKTOP_ENV) {
+    void storeFile(file).catch((error) => {
+      console.error("Failed to save image to gallery:", error);
+    });
+  }
+  else {
+    storeLocalStorage(file);
+  }
 
-  fr.addEventListener("load", () => {
-    const url = fr.result;
-    if (typeof url !== "string") return;
+}
 
-    try {
-        window.localStorage.setItem((index+1).toString(), url);
-        window.localStorage.setItem("index", (index+1).toString());
-        imageData.push(url);
-        console.log(imageData);
+function storeLocalStorage(file: File) {
+    var indexs = window.localStorage.getItem("index");
+    if (!indexs) {return;}
+    var index = parseInt(indexs);
+
+    const fr = new FileReader();
+
+    fr.addEventListener("load", () => {
+        const url = fr.result;
+        if (typeof url !== "string") return;
+
+        try {
+            window.localStorage.setItem((index+1).toString(), url);
+            window.localStorage.setItem("index", (index+1).toString());
+            imageData.push(url);
+            console.log(imageData);
     //   console.log(localStorage.getItem("my-file"));
-    } catch {
-      console.error("File too large for localStorage (~5 MB limit)");
-    }
-  });
+        } catch {
+            console.error("File too large for localStorage (~5 MB limit)");
+        }
+    });
 
-  fr.readAsDataURL(file);
+    fr.readAsDataURL(file);
+}
 
+async function storeFile(file: File) {
+    const fileContents = new Uint8Array(await file.arrayBuffer());
+    await window.electronAPI.saveGalleryImage(file.name, fileContents);
 }
 

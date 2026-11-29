@@ -3,7 +3,9 @@ export const imageData = [];
 document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
 document.getElementById("save")?.addEventListener("click", saveFile);
 document.getElementById("download")?.addEventListener("click", downloadFile);
-window.localStorage.setItem("index", "0");
+if (window.localStorage.getItem("index") === null) {
+    window.localStorage.setItem("index", "0");
+}
 window.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('fileSRC');
     if (!fileInput)
@@ -140,6 +142,16 @@ function saveFile(event) {
         console.log("No file selected");
         return;
     }
+    if (globalThis.IN_DESKTOP_ENV) {
+        void storeFile(file).catch((error) => {
+            console.error("Failed to save image to gallery:", error);
+        });
+    }
+    else {
+        storeLocalStorage(file);
+    }
+}
+function storeLocalStorage(file) {
     var indexs = window.localStorage.getItem("index");
     if (!indexs) {
         return;
@@ -162,4 +174,8 @@ function saveFile(event) {
         }
     });
     fr.readAsDataURL(file);
+}
+async function storeFile(file) {
+    const fileContents = new Uint8Array(await file.arrayBuffer());
+    await window.electronAPI.saveGalleryImage(file.name, fileContents);
 }

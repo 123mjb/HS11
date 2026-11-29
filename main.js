@@ -1,6 +1,10 @@
-const { app, BrowserWindow, ipcMain } = require('electron')
-const fs = require('fs').promises;
-const path = require('path');
+const {
+  app,
+  BrowserWindow,
+  ipcMain
+} = require("electron");
+const path = require("path");
+const fs = require("fs");
 
 let mainWindow;
 const pendingFilePaths = [];
@@ -17,7 +21,7 @@ const sendPendingFiles = async (win) => {
     while (pendingFilePaths.length > 0 && !win.isDestroyed()) {
       const filePath = pendingFilePaths.shift();
       try {
-        const fileContents = await fs.readFile(filePath);
+        const fileContents = await fs.promises.readFile(filePath);
         if (win.isDestroyed() || !rendererReady) {
           pendingFilePaths.unshift(filePath);
           break;
@@ -48,6 +52,49 @@ ipcMain.on('renderer-ready', (event) => {
   void sendPendingFiles(win);
 });
 
+const storedFilesDir = () => path.join(app.getPath('userData'), 'stored_files');
+const imageExtensions = new Set(['.jpg', '.jpeg', '.png']);
+
+ipcMain.handle('gallery:save-image', async (event, fileName, fileContents) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  if (win !== mainWindow) {
+    throw new Error('Gallery save requested by an unknown window');
+  }
+
+  if (typeof fileName !== 'string' || !(fileContents instanceof Uint8Array)) {
+    throw new TypeError('Invalid gallery image data');
+  }
+
+  const safeName = path.basename(fileName);
+  if (!imageExtensions.has(path.extname(safeName).toLowerCase())) {
+    throw new TypeError('Only JPG, JPEG, and PNG images can be saved to the gallery');
+  }
+
+  const directory = storedFilesDir();
+  await fs.promises.mkdir(directory, { recursive: true });
+  await fs.promises.writeFile(path.join(directory, safeName), Buffer.from(fileContents));
+  return safeName;
+});
+
+ipcMain.handle('gallery:list-images', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  if (win !== mainWindow) {
+    throw new Error('Gallery read requested by an unknown window');
+  }
+
+  const directory = storedFilesDir();
+  await fs.promises.mkdir(directory, { recursive: true });
+  const entries = await fs.promises.readdir(directory, { withFileTypes: true });
+  const imageFiles = entries.filter((entry) =>
+    entry.isFile() && imageExtensions.has(path.extname(entry.name).toLowerCase())
+  );
+
+  return Promise.all(imageFiles.map(async (entry) => ({
+    fileName: entry.name,
+    fileContents: new Uint8Array(await fs.promises.readFile(path.join(directory, entry.name)))
+  })));
+});
+
 const getFilePath = (args) => args
   .map((arg) => arg.replace(/^["']|["']$/g, ''))
   .find((arg) => ['.jpg', '.jpeg', '.png'].includes(path.extname(arg).toLowerCase()));
@@ -58,7 +105,10 @@ const createWindow = () => {
     height: 540,
     icon: path.join(__dirname, 'favicon.ico'),
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js')
+      preload: path.join(__dirname, 'preload.js'),
+      nodeIntegration: false,
+      contextIsolation: true,
+      enableRemoteModule: false,
     }
   })
 

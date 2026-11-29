@@ -1,38 +1,59 @@
-// document.getElementById("save")?.addEventListener("click", addImage);
-export function addImage() {
-    const card = document.getElementById("galleryContainer");
-    console.log("you are here");
-    if (!card) {
-        console.log("there are no cards");
+const gallery = document.getElementById("galleryContainer");
+window.addEventListener("DOMContentLoaded", () => {
+    void addImage().catch((error) => {
+        console.error("Failed to load gallery:", error);
+    });
+});
+export async function addImage() {
+    if (!gallery) {
+        console.error("Gallery container was not found");
         return;
     }
-    const index = window.localStorage.getItem("index");
-    if (!index) {
-        return;
+    gallery.replaceChildren();
+    if (globalThis.IN_DESKTOP_ENV) {
+        await fromFilesystem();
     }
-    const indexNum = parseInt(index);
-    let allImages = ``;
-    for (let i = 1; i <= indexNum; i++) {
-        const imageURL = window.localStorage.getItem(i.toString());
-        if (!imageURL)
-            continue;
-        allImages += `
-        <div class="card">
-            <img src="${imageURL}">
-        </div>
-    `;
+    else {
+        fromLocalStorage();
     }
-    // console.log(imageData);
-    // for(const url of imageData) {
-    //     const imageURL = window.localStorage.getItem(url);
-    //     if (!imageURL) continue;   // skip missing images
-    //     allImages += `
-    //     <div class="card">
-    //         <img src="${imageURL}">
-    //     </div>
-    // `;
-    // }
-    card.innerHTML = allImages;
-    console.log("finished creating cards" + allImages);
 }
-window.onload = addImage;
+async function fromFilesystem() {
+    if (!gallery || !window.electronAPI) {
+        throw new Error("Gallery storage is unavailable");
+    }
+    const images = await window.electronAPI.getGalleryImages();
+    for (const image of images) {
+        const type = image.fileName.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg";
+        const blob = new Blob([Uint8Array.from(image.fileContents)], { type });
+        const imageUrl = URL.createObjectURL(blob);
+        addImageCard(imageUrl, image.fileName);
+    }
+}
+function fromLocalStorage() {
+    const index = Number.parseInt(window.localStorage.getItem("index") ?? "", 10);
+    if (!Number.isInteger(index) || index < 1) {
+        return;
+    }
+    for (let i = 1; i <= index; i++) {
+        const imageUrl = window.localStorage.getItem(i.toString());
+        if (imageUrl) {
+            addImageCard(imageUrl, `Image ${i}`);
+        }
+    }
+}
+function addImageCard(imageUrl, fileName) {
+    if (!gallery) {
+        return;
+    }
+    const item = document.createElement("article");
+    item.className = "gallery-item";
+    const image = document.createElement("img");
+    image.className = "gallery-image";
+    image.src = imageUrl;
+    image.alt = fileName;
+    const name = document.createElement("h4");
+    name.className = "gallery-filename";
+    name.textContent = fileName;
+    item.append(image, name);
+    gallery.append(item);
+}
