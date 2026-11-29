@@ -6,6 +6,8 @@ window.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('fileSRC');
     if (!fileInput)
         return;
+    if (!window.electronAPI || !window.electronAPI.openFile)
+        return;
     window.electronAPI.openFile(({ filePath, fileContents }) => {
         const blob = new Blob([Uint8Array.from(fileContents)]);
         const fileName = filePath.split(/[\\/]/).pop() || 'file';

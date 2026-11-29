@@ -15,6 +15,8 @@ document.getElementById("download")?.addEventListener("click", downloadFile);
 window.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('fileSRC') as HTMLInputElement | null;
     if (!fileInput) return;
+    if (!window.electronAPI || !window.electronAPI.openFile)
+        return;
     window.electronAPI.openFile(({ filePath, fileContents }) => {
         const blob = new Blob([Uint8Array.from(fileContents)]);
         const fileName = filePath.split(/[\\/]/).pop() || 'file';
