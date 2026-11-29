@@ -40,8 +40,9 @@
       "package-lock.json",
       "package.json",
       "panda.jpg",
-      "peacock.jpeg",
-      "style.css"
+      "peacock.jpg",
+      "style.css",
+      "favicon.ico"
     ],
     "fileAssociations": [
       {
