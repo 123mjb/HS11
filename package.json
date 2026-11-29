@@ -8,7 +8,7 @@
   "main": "main.js",
   "scripts": {
     "deploy": "gh-pages -d ./",
-    "build": "tsc ./scripts/index.ts && tsc ./scripts/metadata.ts",
+    "build": "tsc ./scripts/index.ts && tsc ./scripts/metadata.ts && tsc ./scripts/gallery.ts",
     "start": "electron .",
     "test": "echo \"Error: no test specified\" && exit 1",
     "preapp:dir": "taskkill /F /IM Metadata-Remover.exe /T 2>nul || exit 0",

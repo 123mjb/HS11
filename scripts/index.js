@@ -1,4 +1,6 @@
 import { getData } from './metadata.js';
+import { addImage } from './gallery.js';
+export const imageData = [];
 document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
 document.getElementById("save")?.addEventListener("click", saveFile);
 export async function fileUploaded(event) {
@@ -47,7 +49,7 @@ export async function fileUploaded(event) {
     // }
 }
 ;
-function saveFile(event) {
+export async function saveFile() {
     const input = document.getElementById("fileSRC");
     const file = input?.files?.[0];
     if (!file) {
@@ -61,7 +63,10 @@ function saveFile(event) {
             return;
         try {
             localStorage.setItem("my-file", url);
-            console.log(localStorage.getItem("my-file"));
+            imageData.push(url);
+            console.log(imageData);
+            addImage();
+            //   console.log(localStorage.getItem("my-file"));
         }
         catch {
             console.error("File too large for localStorage (~5 MB limit)");
