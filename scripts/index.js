@@ -3,6 +3,7 @@ import { addImage } from './gallery.js';
 export const imageData = [];
 document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
 document.getElementById("save")?.addEventListener("click", saveFile);
+document.getElementById("download")?.addEventListener("click", downloadFile);
 export async function fileUploaded(event) {
     let file;
     const input = event.target;
@@ -17,6 +18,10 @@ export async function fileUploaded(event) {
     const fileMetadata = await getData(file);
     console.log(fileMetadata);
     var info = ``;
+    if (!fileMetadata) {
+        tableBody.innerHTML = `<tr><td colspan="2">No metadata found</td></tr>`;
+        return;
+    }
     for (const [key, value] of Object.entries(fileMetadata)) {
         // console.log(key, value);
         info +=
@@ -26,30 +31,96 @@ export async function fileUploaded(event) {
         </tr>`;
     }
     tableBody.innerHTML = info;
-    // console.log(metadata)
-    // const gps = await exifr.gps(file);
-    // const camera = await exifr.parse(file, ['Make', 'Model', 'ISO', 'FNumber']);
-    // exifr.parse(file).then(meta =>{
-    //     fileInfo.innerHTML = `
-    //         <h4>File Details</h4>
-    //         <p>Make: ${meta.Make}</p>
-    //         <p></p>
-    //     `;
-    // });
-    // if (file) {
-    //     fileInfo.innerHTML = `
-    //         <h4>File Details</h4>
-    //         <p>Name: ${file.name}</p>
-    //         <p>Size: ${file.size} bytes</p>
-    //         <p>Type: ${file.type}</p>
-    //         <p>Last Modified: ${new Date(file.lastModified).toDateString()}</p>
-    //     `;
-    // } else {
-    // fileInfo.innerHTML = '<p>No file selected</p>';
-    // }
 }
 ;
+<<<<<<< HEAD
 export async function saveFile() {
+=======
+async function downloadFile(event) {
+    const input = document.getElementById("fileSRC");
+    const file = input?.files?.[0];
+    if (!file) {
+        console.log("No file selected");
+        return;
+    }
+    let newFile;
+    if (file.type === "image/png") {
+        newFile = await stripPngMetadata(file);
+    }
+    else if (file.type === "image/jpeg") {
+        newFile = await stripJpegMetadata(file);
+    }
+    else {
+        console.log("Unsupported file type for download");
+        return;
+    }
+    const link = document.createElement('a');
+    link.style.display = 'none';
+    link.href = URL.createObjectURL(newFile);
+    link.download = file.name;
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(() => {
+        URL.revokeObjectURL(link.href);
+        link.parentNode?.removeChild(link);
+    }, 0);
+}
+async function stripJpegMetadata(file) {
+    const buffer = await file.arrayBuffer();
+    const src = new Uint8Array(buffer);
+    const view = new DataView(buffer);
+    if (view.getUint16(0) !== 0xFFD8)
+        throw new Error('Not a JPEG');
+    const chunks = [src.subarray(0, 2)]; // Keep SOI (0xFFD8)
+    let offset = 2;
+    while (offset + 4 <= src.length) {
+        if (src[offset] !== 0xFF)
+            break;
+        const marker = src[offset + 1];
+        // End of image: copy remaining pixel data
+        if (marker === 0xDA) {
+            chunks.push(src.subarray(offset));
+            break;
+        }
+        const segLen = view.getUint16(offset + 2);
+        const next = offset + 2 + segLen;
+        // Drop EXIF (APP1), IPTC (APP13), other known meta chunks
+        const drop = (marker === 0xE1) ||
+            (marker >= 0xE3 && marker <= 0xED) ||
+            marker === 0xEF ||
+            marker === 0xFE;
+        if (!drop)
+            chunks.push(src.subarray(offset, next));
+        offset = next;
+    }
+    return new Blob(chunks, { type: 'image/jpeg' });
+}
+async function stripPngMetadata(file) {
+    const arrayBuffer = await file.arrayBuffer();
+    const view = new DataView(arrayBuffer);
+    const output = [];
+    // PNG signature
+    output.push(new Uint8Array(arrayBuffer.slice(0, 8)));
+    let pos = 8;
+    while (pos < view.byteLength) {
+        const len = view.getUint32(pos);
+        const type = String.fromCharCode(view.getUint8(pos + 4), view.getUint8(pos + 5), view.getUint8(pos + 6), view.getUint8(pos + 7));
+        const chunkSize = len + 12;
+        // Keep only critical PNG chunks
+        if (type === "IHDR" ||
+            type === "PLTE" ||
+            type === "IDAT" ||
+            type === "IEND") {
+            output.push(new Uint8Array(arrayBuffer.slice(pos, pos + chunkSize)));
+        }
+        pos += chunkSize;
+        if (type === "IEND")
+            break;
+    }
+    return new Blob(output, { type: "image/png" });
+}
+function saveFile(event) {
+>>>>>>> c52001dc7e00d7156464f4c5216e176ff69dc539
     const input = document.getElementById("fileSRC");
     const file = input?.files?.[0];
     if (!file) {
