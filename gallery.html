@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+
+
+<head>
+    <title>Metadata Processor</title>
+    <script src="./scripts/index.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet"> <!-- your own CSS goes after Bootstrap -->
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <a class="navbar-brand" href="index.html">
+        <img src="fileicon.jpg" width="70" height="70" class="d-inline-block align-top"/>
+        </a>
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item active">
+                <a class="nav-link" href="gallery.html">Gallery</a>
+            </li>
+        </ul>
+        </div>
+    </nav>
+
+    <h1>Image Gallery</h1>
+
+    <p id = "emptyGallery">No processed images yet.</p>
+
+    <section class = "gallery" id = "galleryContainer">
+        <!-- Gallery items will be dynamically inserted here -->
+    </section>
+
+    <template id="galleryItemTemplate">
+        <article class = "gallery-item">
+            <img class = "gallery-image" alt="Gallery Image">
+            <h4 class = "gallery-filename"></h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope = "col">Property</th>
+                        <th scope = "col">Value</th>
+                    </tr>
+                </thead>
+
+                <tbody class = "gallery-metadata">
+                    <!-- Metadata rows will be dynamically inserted here by JS -->
+                </tbody>
+            </table>
+        </article>
+    </template>
+
+    <h2>Example Images</h2>
+    <section class="gallery" id="exampleGallery">
+
+        <article class="gallery-item">
+            <img src="panda.jpg" alt="Panda">
+            <h4>panda.jpg</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Property</th>
+                        <th scope="col">Value</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>File Type</td>
+                        <td>JPEG</td>
+                    </tr>
+                    <tr>
+                        <td>Width</td>
+                        <td>447 px</td>
+                    </tr>
+                    <tr>
+                        <td>Height</td>
+                        <td>447 px</td>
+                    </tr>
+                    <tr>
+                        <td>File Size</td>
+                        <td>23.2 KB</td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+
+        <article class="gallery-item">
+            <img src="lion.jpg" alt="Lion">
+            <h4>lion.jpg</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Property</th>
+                        <th scope="col">Value</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>File Type</td>
+                        <td>JPEG</td>
+                    </tr>
+                    <tr>
+                        <td>Width</td>
+                        <td>365 px</td>
+                    </tr>
+                    <tr>
+                        <td>Height</td>
+                        <td>547 px</td>
+                    </tr>
+                    <tr>
+                        <td>File Size</td>
+                        <td>35.5 KB</td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+
+        <article class="gallery-item">
+            <img src="peacock.jpg" alt="Peacock">
+            <h4>peacock.jpg</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Property</th>
+                        <th scope="col">Value</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>File Type</td>
+                        <td>JPEG</td>
+                    </tr>
+                    <tr>
+                        <td>Width</td>
+                        <td>624 px</td>
+                    </tr>
+                    <tr>
+                        <td>Height</td>
+                        <td>350 px</td>
+                    </tr>
+                    <tr>
+                        <td>File Size</td>
+                        <td>34.7 KB</td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+
+    </section>
+       
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+
+
