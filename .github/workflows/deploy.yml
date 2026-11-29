@@ -21,15 +21,20 @@ jobs:
       # Install dependencies and build
       - name: Install and Build
         run: |
-          npm ci
+          npm install
           npm run build
 
-      # Deploy to GitHub Pages
-      - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          folder: ./   # Change to your build output folder
-          branch: gh-pages
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
 permissions:
   contents: write
