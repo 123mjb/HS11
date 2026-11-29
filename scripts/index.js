@@ -3,6 +3,7 @@ export const imageData = [];
 document.getElementById("fileSRC")?.addEventListener("change", fileUploaded);
 document.getElementById("save")?.addEventListener("click", saveFile);
 document.getElementById("download")?.addEventListener("click", downloadFile);
+window.localStorage.setItem("index", "0");
 window.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('fileSRC');
     if (!fileInput)
@@ -139,13 +140,19 @@ function saveFile(event) {
         console.log("No file selected");
         return;
     }
+    var indexs = window.localStorage.getItem("index");
+    if (!indexs) {
+        return;
+    }
+    var index = parseInt(indexs);
     const fr = new FileReader();
     fr.addEventListener("load", () => {
         const url = fr.result;
         if (typeof url !== "string")
             return;
         try {
-            localStorage.setItem("my-file", url);
+            window.localStorage.setItem((index + 1).toString(), url);
+            window.localStorage.setItem("index", (index + 1).toString());
             imageData.push(url);
             console.log(imageData);
             //   console.log(localStorage.getItem("my-file"));
