@@ -34,18 +34,28 @@
       "scripts/**/*",
       "node_modules/exifr/**/*",
       "node_modules/@types/**/*",
+      "icons/New/*",
+
+
+
+
+      "favicon.ico",
       "fileicon.jpg",
       "gallery.html",
+
       "index.html",
+
       "lion.jpg",
       "main.js",
-      "preload.js",
+      "node_modules",
       "package-lock.json",
       "package.json",
       "panda.jpg",
       "peacock.jpg",
-      "style.css",
-      "favicon.ico"
+      "preload.js",
+
+      "scripts",
+      "style.css"
     ],
     "fileAssociations": [
       {
@@ -63,7 +73,7 @@
       "category": "public.app-category.utilities"
     },
     "win": {
-      "icon": "./favicon.ico"
+      "icon": "./icons/New/Icon.png"
     }
   }
 }
